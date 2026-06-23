@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celestial Drift — A Parallax Journey</title>
+  <meta name="description" content="An immersive parallax scrolling experience through cosmic landscapes, deep oceans, and ethereal atmospheres." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Canvas starfield background -->
+  <canvas id="starCanvas"></canvas>
+
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">✦ Celestial Drift</div>
+    <div class="nav-links">
+      <a href="#hero" class="nav-link" data-section="hero">Home</a>
+      <a href="#cosmos" class="nav-link" data-section="cosmos">Cosmos</a>
+      <a href="#nebula" class="nav-link" data-section="nebula">Nebula</a>
+      <a href="#ocean" class="nav-link" data-section="ocean">Abyss</a>
+      <a href="#aurora" class="nav-link" data-section="aurora">Aurora</a>
+      <a href="#finale" class="nav-link" data-section="finale">Beyond</a>
+    </div>
+    <!-- Mobile hamburger -->
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== SECTION 1: HERO ========== -->
+  <section class="parallax-section hero-section" id="hero">
+    <div class="parallax-layer hero-stars" data-speed="0.1"></div>
+    <div class="parallax-layer hero-nebula-bg" data-speed="0.25"></div>
+    <div class="parallax-layer hero-planets" data-speed="0.4"></div>
+    <div class="parallax-layer hero-dust" data-speed="0.55"></div>
+
+    <!-- Shooting stars -->
+    <div class="shooting-star ss-1"></div>
+    <div class="shooting-star ss-2"></div>
+    <div class="shooting-star ss-3"></div>
+
+    <div class="hero-content parallax-layer" data-speed="0.7">
+      <p class="hero-tagline reveal-text">✦ Scroll to Begin Your Journey</p>
+      <h1 class="hero-title">
+        <span class="title-line">Celestial</span>
+        <span class="title-line accent">Drift</span>
+      </h1>
+      <p class="hero-subtitle">An immersive voyage through cosmic depths, ethereal nebulae, and the aurora beyond</p>
+      <div class="scroll-hint" id="scrollHint">
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+        <span class="scroll-hint-text">Scroll to Explore</span>
+      </div>
+    </div>
+
+    <!-- Floating particles for hero -->
+    <div class="particles-container" id="heroParticles"></div>
+  </section>
+
+  <!-- ========== HORIZONTAL MARQUEE DIVIDER ========== -->
+  <div class="marquee-divider">
+    <div class="marquee-track">
+      <span class="marquee-item">★ COSMOS</span>
+      <span class="marquee-item">◆ NEBULA</span>
+      <span class="marquee-item">● ABYSS</span>
+      <span class="marquee-item">✦ AURORA</span>
+      <span class="marquee-item">◇ BEYOND</span>
+      <span class="marquee-item">★ COSMOS</span>
+      <span class="marquee-item">◆ NEBULA</span>
+      <span class="marquee-item">● ABYSS</span>
+      <span class="marquee-item">✦ AURORA</span>
+      <span class="marquee-item">◇ BEYOND</span>
+    </div>
+  </div>
+
+  <!-- ========== SECTION 2: COSMOS ========== -->
+  <section class="parallax-section cosmos-section" id="cosmos">
+    <div class="parallax-layer cosmos-deep-bg" data-speed="0.08"></div>
+    <div class="parallax-layer cosmos-stars-mid" data-speed="0.2"></div>
+    <div class="parallax-layer cosmos-ring" data-speed="0.35"></div>
+
+    <div class="section-content parallax-layer" data-speed="0.6">
+      <div class="content-card glass-card tilt-card">
+        <span class="section-number">01</span>
+        <h2 class="section-title">Into the Cosmos</h2>
+        <p class="section-text">
+          Beyond our atmosphere lies an infinite canvas of light and shadow. Stars are born in collapsing clouds of gas, 
+          burning for billions of years before returning their elements to the void. Every atom in your body 
+          was forged in the heart of a dying star.
+        </p>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-number" data-target="200">0</span><span class="stat-suffix">B+</span>
+            <span class="stat-label">Galaxies in the Observable Universe</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-target="13">0</span><span class="stat-suffix">.8 Byr</span>
+            <span class="stat-label">Age of the Universe</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-target="93">0</span><span class="stat-suffix">B ly</span>
+            <span class="stat-label">Observable Universe Diameter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating orbs -->
+    <div class="floating-orb orb-1" data-speed="0.15"></div>
+    <div class="floating-orb orb-2" data-speed="0.3"></div>
+    <div class="floating-orb orb-3" data-speed="0.45"></div>
+  </section>
+
+  <!-- ========== SECTION 3: NEBULA ========== -->
+  <section class="parallax-section nebula-section" id="nebula">
+    <div class="parallax-layer nebula-cloud-far" data-speed="0.05"></div>
+    <div class="parallax-layer nebula-cloud-mid" data-speed="0.2"></div>
+    <div class="parallax-layer nebula-cloud-near" data-speed="0.38"></div>
+
+    <div class="section-content parallax-layer" data-speed="0.55">
+      <div class="content-card glass-card nebula-card tilt-card">
+        <span class="section-number">02</span>
+        <h2 class="section-title">The Nebula Heart</h2>
+        <p class="section-text">
+          Nebulae are the universe's nurseries — vast interstellar clouds where new stars ignite 
+          and planetary systems take shape. Colors emerge from ionized gases: hydrogen glows red, 
+          oxygen shines blue-green, and nitrogen paints the cosmos in violet hues.
+        </p>
+        <!-- Color spectrum bar -->
+        <div class="spectrum-bar">
+          <div class="spectrum-segment" style="--color: #ff4444" data-element="Hydrogen"></div>
+          <div class="spectrum-segment" style="--color: #44aaff" data-element="Oxygen"></div>
+          <div class="spectrum-segment" style="--color: #aa44ff" data-element="Nitrogen"></div>
+          <div class="spectrum-segment" style="--color: #ff44aa" data-element="Sulfur"></div>
+          <div class="spectrum-segment" style="--color: #44ffaa" data-element="Helium"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color bands that shift with scroll -->
+    <div class="nebula-band band-1 parallax-layer" data-speed="0.12"></div>
+    <div class="nebula-band band-2 parallax-layer" data-speed="0.28"></div>
+    <div class="nebula-band band-3 parallax-layer" data-speed="0.42"></div>
+  </section>
+
+  <!-- ========== SECTION 4: OCEAN ABYSS ========== -->
+  <section class="parallax-section ocean-section" id="ocean">
+    <div class="parallax-layer ocean-deep" data-speed="0.06"></div>
+    <div class="parallax-layer ocean-mid" data-speed="0.18"></div>
+    <div class="parallax-layer ocean-creatures" data-speed="0.32"></div>
+    <div class="parallax-layer ocean-bubbles" data-speed="0.5"></div>
+
+    <!-- Light rays from surface -->
+    <div class="ocean-light-rays"></div>
+
+    <div class="section-content parallax-layer" data-speed="0.6">
+      <div class="content-card glass-card ocean-card tilt-card">
+        <span class="section-number">03</span>
+        <h2 class="section-title">The Deep Abyss</h2>
+        <p class="section-text">
+          Plunge beneath the surface into a world of bioluminescent wonder. In the hadal zone, 
+          life persists under crushing pressure, where creatures craft their own light 
+          in the eternal darkness. The ocean floor holds more secrets than the surface of Mars.
+        </p>
+        <div class="depth-meter">
+          <div class="depth-bar" id="depthBar">
+            <span class="depth-label">Depth: <span id="depthValue">0</span>m</span>
+          </div>
+        </div>
+        <div class="ocean-zones">
+          <div class="zone" data-zone="Sunlight Zone" style="--zone-color: #38bdf8">0 – 200m</div>
+          <div class="zone" data-zone="Twilight Zone" style="--zone-color: #1d4ed8">200 – 1,000m</div>
+          <div class="zone" data-zone="Midnight Zone" style="--zone-color: #1e1b4b">1,000 – 4,000m</div>
+          <div class="zone" data-zone="Hadal Zone" style="--zone-color: #020617">6,000 – 11,000m</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bioluminescent jellyfish -->
+    <div class="jellyfish jf-1"></div>
+    <div class="jellyfish jf-2"></div>
+    <div class="jellyfish jf-3"></div>
+    <div class="jellyfish jf-4"></div>
+    <div class="jellyfish jf-5"></div>
+
+    <!-- Bubble particles -->
+    <div class="bubble-container" id="bubbleContainer"></div>
+  </section>
+
+  <!-- ========== SECTION 5: AURORA ========== -->
+  <section class="parallax-section aurora-section" id="aurora">
+    <div class="parallax-layer aurora-sky" data-speed="0.05"></div>
+    <div class="parallax-layer aurora-lights" data-speed="0.15"></div>
+    <div class="parallax-layer aurora-mountains" data-speed="0.3"></div>
+    <div class="parallax-layer aurora-trees" data-speed="0.5"></div>
+
+    <div class="section-content parallax-layer" data-speed="0.65">
+      <div class="content-card glass-card aurora-card tilt-card">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Northern Lights</h2>
+        <p class="section-text">
+          When charged particles from the sun collide with Earth's magnetosphere, 
+          the sky ignites in curtains of green, violet, and crimson light. 
+          The aurora borealis — nature's most spectacular light show — dances across 
+          polar skies in waves of electromagnetic poetry.
+        </p>
+        <!-- Aurora color legend -->
+        <div class="aurora-legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#34d399"></span>Green — Oxygen (100km)</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#a78bfa"></span>Violet — Nitrogen (90km)</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#f87171"></span>Red — Oxygen (300km)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aurora wave SVGs -->
+    <div class="aurora-wave wave-1"></div>
+    <div class="aurora-wave wave-2"></div>
+    <div class="aurora-wave wave-3"></div>
+  </section>
+
+  <!-- ========== HORIZONTAL QUOTE DIVIDER ========== -->
+  <div class="quote-divider">
+    <blockquote class="scroll-quote reveal-text">
+      "The cosmos is within us. We are made of star-stuff."
+      <cite>— Carl Sagan</cite>
+    </blockquote>
+  </div>
+
+  <!-- ========== SECTION 6: FINALE ========== -->
+  <section class="parallax-section finale-section" id="finale">
+    <div class="parallax-layer finale-bg" data-speed="0.1"></div>
+    <div class="parallax-layer finale-rays" data-speed="0.25"></div>
+
+    <div class="finale-content parallax-layer" data-speed="0.5">
+      <h2 class="finale-title">The Journey Continues</h2>
+      <p class="finale-text">
+        Every scroll was a step through worlds unseen. The cosmos, the deep, 
+        the aurora — all connected by the same fundamental forces that hold atoms 
+        together and fling galaxies apart. Look up. The universe is looking back.
+      </p>
+      <div class="finale-cta">
+        <a href="#hero" class="cta-button" id="returnTop">
+          <span>Return to the Stars</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </a>
+      </div>
+      <p class="finale-credits">Built with ✦ and parallax magic</p>
+    </div>
+  </section>
+
+  <!-- Mouse-follow glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
